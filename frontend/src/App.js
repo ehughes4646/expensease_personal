@@ -1,4 +1,13 @@
 import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import CreateClaim from "./pages/CreateClaim";
+import EditOCR from "./pages/EditOCR";
+import SubmitReceipt from "./pages/SubmitReceipt";
+import Notifications from "./pages/Notifications";
+
+
 
 function App() {
   const [message, setMessage] = useState("");
@@ -10,11 +19,18 @@ function App() {
   }, []);
 
   return (
-    <div>
-      <h1>React + Flask</h1>
-      <p>{message}</p>
-    </div>
+    <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/create-claim" element={<CreateClaim />} />
+        <Route path="/edit-ocr" element={<EditOCR />} />
+        <Route path="/attach-receipt" element={<SubmitReceipt />} />
+        <Route path="/notification" element={<Notifications />} />
+    </Routes>
   );
 }
 
 export default App;
+
+
+
